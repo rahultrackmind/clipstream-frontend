@@ -12,6 +12,7 @@ export class ApiError extends Error {
 let refreshing: Promise<boolean> | null = null;
 
 function refreshOnce(): Promise<boolean> {
+  //refresh
   refreshing ??= fetch("/api/auth/refresh", { method: "POST" })
     .then((r) => r.ok)
     .catch(() => false)
